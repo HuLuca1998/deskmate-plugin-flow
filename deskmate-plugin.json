@@ -1,0 +1,106 @@
+{
+  "id": "flow",
+  "name": "流程图",
+  "description": "对话旁边一张自动长出来的流程图：派活、计划、等你决定都从对话记录里画出来，agent 只补为什么做、结论是什么。拖时间条能回看全过程。",
+  "version": "0.1.0",
+  "engines": {
+    "deskmate": "^3.2"
+  },
+  "main": "src/main.js",
+  "ui": "ui",
+  "permissions": {
+    "tools": true,
+    "context": true,
+    "freeTools": [
+      "flow_add"
+    ]
+  },
+  "tools": [
+    {
+      "name": "flow_add",
+      "title": "追加流程图",
+      "description": "Append to this conversation's flow map. A new id adds a step; an id already there may only move on with state and got. Nothing can be renamed or removed: for a redo, add a new step with from pointing at the one that failed. Use kind milestone when a phase is finished. Splits to sub-agents, joins and questions to the owner are drawn automatically; do not add them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Short and stable, e.g. long-test."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "New step: what it is, a few words in the owner's language.",
+                  "maxLength": 40
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "step",
+                    "milestone"
+                  ]
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "New step: ids it follows. Omit to follow the previous one."
+                },
+                "why": {
+                  "type": "string",
+                  "description": "New step: why it is done.",
+                  "maxLength": 200
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "run",
+                    "wait",
+                    "done",
+                    "fail"
+                  ]
+                },
+                "got": {
+                  "type": "string",
+                  "description": "What came of it.",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      },
+      "effect": "local"
+    }
+  ],
+  "on": [
+    {
+      "command": "forget",
+      "chatDeleted": true
+    }
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "flow",
+        "title": "流程图",
+        "icon": "git-branch",
+        "page": "index.html",
+        "dock": "right"
+      }
+    ]
+  }
+}

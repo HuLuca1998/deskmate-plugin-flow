@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>流程图</title>
+<link rel="stylesheet" href="./view.css">
+<link rel="stylesheet" href="./flow.css">
+</head>
+<body>
+<div id="empty" hidden><b>还没有流程</b><p>说出第一句话，流程图就开始长。</p></div>
+<header id="bar" hidden>
+  <div id="tools"></div>
+</header>
+<main id="flow" hidden></main>
+<footer id="tape" hidden>
+  <button id="play" type="button"></button>
+  <div id="track"><div id="ticks"></div><input type="range" min="0" step="1" aria-label="回看到第几次变化"></div>
+  <button id="live" type="button" title="回到最新" aria-label="回到最新"></button>
+  <div id="note" role="status"><span></span><time></time></div>
+</footer>
+<script type="module" src="./view.js"></script>
+</body>
+</html>

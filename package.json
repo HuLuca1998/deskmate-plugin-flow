@@ -1,0 +1,10 @@
+{
+  "name": "deskmate-plugin-flow",
+  "version": "0.1.0",
+  "description": "Flow map beside a Deskmate conversation",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"src/*.test.js\" \"ui/**/*.test.js\""
+  }
+}

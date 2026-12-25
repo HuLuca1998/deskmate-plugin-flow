@@ -1,0 +1,34 @@
+/* 流程图（adr-037 §2.1 的几种形态） */
+#flow .scroll{position:absolute;inset:0;overflow:auto;scrollbar-width:none;background:radial-gradient(color-mix(in srgb,var(--foreground,#888) 8%,transparent) 1px,transparent 1px) 0 0/22px 22px}
+.map{position:relative;min-width:100%;min-height:100%}.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.e{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;opacity:.75}.e.hot{opacity:1;stroke-width:4}.h{fill:none;stroke:var(--c);stroke-width:14;stroke-linecap:round;opacity:.16}.pt{fill:var(--c)}
+.dim .e:not(.p){opacity:.14}.dim .h,.dim .pt{opacity:0}.dim .n:not(.p){opacity:.28}
+.sec{position:absolute;top:0;bottom:0;border-left:1px solid var(--group-ring,rgb(128 128 128/.15));padding:9px 8px 0 10px;font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.n{position:absolute;width:0;height:0;transition:opacity var(--dur-2,200ms)}
+.n .d{position:absolute;display:grid;place-items:center;translate:-50% -50%;color:var(--c)}
+.n .d svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.n .t{position:absolute;top:27px;left:-68px;width:136px;text-align:center;font-size:12px;line-height:1.35;font-weight:500;text-wrap:balance;pointer-events:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.n .t small{display:block;font-size:11px;font-weight:400;color:var(--text-placeholder,var(--muted-foreground,#888))}
+.k-step .d{width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--c) 20%,var(--background,#fff));box-shadow:inset 0 0 0 2px var(--c)}
+.k-step.by-plan .d,.k-step.by-auto .d{background:var(--background,#fff);box-shadow:none;outline:2px dashed var(--c);outline-offset:-2px}
+.k-step.s-run .d{background:var(--c);color:var(--background,#fff);outline:0}.k-step.s-run .d svg{stroke-width:4}
+.s-run .d::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--c);animation:pg 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes pg{from{opacity:.8}to{opacity:0;transform:scale(1.9)}}
+.s-fail{--c:var(--destructive)!important}.s-fail .t small{color:var(--destructive)}
+.miss{position:absolute;left:11px;top:-27px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--destructive);color:var(--background,#fff);font-size:11px;line-height:18px;font-weight:600;text-align:center;box-shadow:0 0 0 3px var(--background,#fff)}
+.k-split .d,.k-join .d{width:24px;height:24px;border-radius:50%;background:var(--background,#fff);box-shadow:inset 0 0 0 3px var(--c)}.k-split .d::after,.k-join .d::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}.k-split .t,.k-join .t{top:18px}
+.k-ask .d{width:46px;height:46px}.k-ask .d::after{content:"";position:absolute;inset:5px;border-radius:9px;rotate:45deg;background:color-mix(in srgb,var(--c) 20%,var(--background,#fff));box-shadow:inset 0 0 0 2px var(--c)}.k-ask .d svg{position:relative;z-index:1}.k-ask .t{top:30px}
+.k-ask.s-wait{--c:var(--warn)!important}.k-ask.s-wait .d{color:var(--background,#fff)}.k-ask.s-wait .d::after{background:var(--c)}.k-ask.s-wait .t small{color:var(--warn)}
+.k-ask.s-wait .d::before{content:"";position:absolute;inset:5px;border-radius:9px;rotate:45deg;border:2px solid var(--c);animation:pg 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+.k-milestone .d{max-width:136px;height:36px;padding:0 14px 0 11px;border-radius:18px;display:flex;gap:7px;align-items:center;white-space:nowrap;background:var(--c);color:var(--background,#fff);font-size:13px;font-weight:600}.k-milestone .d svg{flex:none}.k-milestone .d span{overflow:hidden;text-overflow:ellipsis}.k-milestone .t{top:22px}
+.k-fold .d{max-width:140px;height:56px;padding:0 16px;border-radius:15px;white-space:nowrap;background:var(--card,#fff);color:var(--foreground,#888);box-shadow:0 0 0 1px var(--group-ring,#ccc),0 6px 0 -3px var(--card,#fff),0 6px 0 -2px var(--group-ring,#ccc);font-size:13px;font-weight:600;line-height:1.35;align-content:center;place-items:start;text-align:left}.k-fold .d span{max-width:108px;overflow:hidden;text-overflow:ellipsis}.k-fold small{font-weight:400;font-size:11px;color:var(--muted-foreground,#888)}.k-fold em{font-style:normal;color:var(--destructive)}
+.small .n .d{scale:.5}.small .miss{display:none}.tight .k-milestone .d{padding:0 11px}.tight .t,.tight .k-milestone .d span{display:none}
+.n.sel .d{outline:2px solid var(--c);outline-offset:3px}
+.lane{position:absolute;display:flex;gap:6px;align-items:center;translate:0 -50%;font-size:12px;color:var(--muted-foreground,#888);white-space:nowrap;pointer-events:none;padding:1px 7px 1px 5px;margin-left:-5px;border-radius:9px;background:color-mix(in srgb,var(--background,#fff) 86%,transparent)}.lane i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.lane span{overflow:hidden;text-overflow:ellipsis}
+.in{animation:in .26s cubic-bezier(.2,.8,.2,1) backwards}@keyframes in{from{opacity:0;transform:scale(.7)}}
+.det{position:absolute;z-index:5;right:10px;top:10px;bottom:10px;width:290px;padding:16px;border-radius:16px;overflow:auto;background:var(--popover,#fff);box-shadow:var(--shadow-dialog,0 8px 40px rgb(0 0 0/.3)),0 0 0 1px var(--group-ring,#ccc)}
+.det h2{margin:0 34px 2px 0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.det .x{position:absolute;right:8px;top:8px}.det dl{margin:10px 0 0}.det dt{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:11px;color:var(--text-placeholder,var(--muted-foreground,#888))}.det dd{margin:0;overflow-wrap:anywhere}
+.det ul{list-style:none;margin:2px 0 0;padding:0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--muted-foreground,#888)}.det li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.det li.f{color:var(--destructive)}.det .mu{color:var(--muted-foreground,#888);font-size:12px}
+.go{width:100%;height:32px;margin-top:16px;border-radius:16px;background:var(--secondary,rgb(128 128 128/.1))}.go:hover{background:var(--accent,rgb(128 128 128/.2))}
+@media(max-width:760px){.det{left:10px;top:auto;width:auto;max-height:48%}}
+@media(prefers-reduced-motion:reduce){.pt{display:none}}
